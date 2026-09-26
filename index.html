@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!--
+  ============================================
+   index.html  --  the shape of the page
+  ============================================
+
+  HTML is the skeleton. It says what goes where, but not what
+  it looks like (that is style.css) and not what it does
+  (that is app.js).
+
+  Most of this page is EMPTY on purpose. The boxes below get
+  filled in by JavaScript once it works out what week it is.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Keeps the page out of Google. It is just for us. -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>Dinner This Week</title>
+  <meta name="description" content="Six dinners, one takeout night, and the list of what to buy." />
+  <meta name="theme-color" content="#14100D" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Work+Sans:wght@300..600&family=Courier+Prime:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- ===== The bar across the top: where you are, what week it is ===== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <p class="brand">
+      <span class="brand-mark" aria-hidden="true">🍳</span>
+      Roman's Kitchen
+    </p>
+
+    <div class="week-meta">
+      <span class="week-dates" id="week-dates"></span>
+      <span class="week-reset" id="week-reset"></span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Hero: the one thing you came here to find out ===== -->
+  <section class="tonight" id="tonight" aria-labelledby="tonight-heading">
+    <p class="eyebrow" id="tonight-label">Tonight</p>
+    <h1 class="tonight-meal" id="tonight-heading"></h1>
+    <p class="tonight-blurb" id="tonight-blurb"></p>
+    <div class="tonight-facts" id="tonight-facts"></div>
+  </section>
+
+  <!-- ===== The seven days ===== -->
+  <section class="week" aria-labelledby="week-heading">
+    <div class="section-head">
+      <h2 id="week-heading">The week</h2>
+      <p class="section-note">
+        Tap a day to see the ingredients and how to cook it.
+      </p>
+    </div>
+
+    <!-- JavaScript builds seven cards in here -->
+    <div class="day-grid" id="day-grid"></div>
+
+    <div class="week-actions">
+      <button type="button" id="surprise" class="btn btn-ghost">
+        Surprise me with different dinners
+      </button>
+      <button type="button" id="restore" class="btn btn-quiet" hidden>
+        Back to this week's plan
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== The signature piece: the shopping list, as a receipt ===== -->
+  <section class="shop" aria-labelledby="shop-heading">
+    <div class="section-head">
+      <h2 id="shop-heading">Take this to the store</h2>
+      <p class="section-note">
+        Everything for all six dinners, added up. The colors match the
+        sections of the supermarket. Your checkmarks stay put until Monday.
+      </p>
+    </div>
+
+    <div class="receipt-wrap">
+      <article class="receipt" id="receipt">
+        <header class="receipt-head">
+          <p class="receipt-title">Shopping List</p>
+          <p class="receipt-sub" id="receipt-sub"></p>
+        </header>
+
+        <div class="receipt-progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-label" id="progress-label" aria-live="polite"></p>
+        </div>
+
+        <!-- JavaScript builds the aisle sections in here -->
+        <div class="receipt-body" id="receipt-body"></div>
+
+        <footer class="receipt-foot">
+          <p class="receipt-stamp" id="receipt-stamp">Got everything</p>
+          <div class="receipt-buttons">
+            <button type="button" id="copy-list" class="btn btn-small">Copy the list</button>
+            <button type="button" id="clear-checks" class="btn btn-small btn-quiet">Uncheck all</button>
+          </div>
+        </footer>
+      </article>
+
+      <aside class="kitchen-check" id="kitchen-check">
+        <h3>Check your kitchen first</h3>
+        <p class="kitchen-note">
+          These are the ones you probably already have. Only buy what ran out.
+        </p>
+        <ul class="kitchen-list" id="kitchen-list"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Snacks: Roman's idea from version one ===== -->
+  <section class="snacks" aria-labelledby="snacks-heading">
+    <div class="section-head">
+      <h2 id="snacks-heading">Snacks for the week</h2>
+      <p class="section-note">Three picks. They change on Monday too.</p>
+    </div>
+    <ul class="snack-row" id="snack-row"></ul>
+  </section>
+
+</main>
+
+<footer class="page-foot">
+  <p>
+    A new plan appears every Monday on its own. Nobody has to press anything.
+  </p>
+  <p class="foot-hint">
+    Built by Roman. To add a dinner, open <code>recipes.js</code> and copy one of the blocks.
+  </p>
+</footer>
+
+<!--
+  Load order matters:
+    recipes.js  the cookbook
+    plan.js     works out the week
+    app.js      draws it on the page
+-->
+<script src="recipes.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
